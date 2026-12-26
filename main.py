@@ -1,25 +1,6 @@
 import os
-from pathlib import Path
-
-ENTRY = (
-    "3pm check-in: still empty since noon. The water bottle's been circling. "
-    "Refill me now or I tell the desk plant what you said about it this morning."
-)
-LIMIT = 160
-
-
-def validate(text: str) -> str:
-    assert text == text.strip() + "\n"
-    assert 1 <= len(text) <= LIMIT, len(text)
-    return text
-
-
-def main() -> None:
-    text = validate(ENTRY + "\n")
-    out = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text, encoding="utf-8")
-
-
-if __name__ == "__main__":
-    main()
+os.makedirs("/output", exist_ok=True)
+msg = "it's me, your mug. empty since noon, watching you yawn at a spreadsheet. refill me by 3:05 or I start telling people you talk to your plants"
+assert 1 <= len(msg) <= 160
+with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    f.write(msg)
